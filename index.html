@@ -840,19 +840,19 @@ async function initData() {
     console.log('Loading data from server...');
 
     // Load vendors from relative path to ensure it works in different environments
-    const vendorsResponse = await fetch('/data/vendors.json');
+    const vendorsResponse = await fetch('data/vendors.json');
     if (!vendorsResponse.ok) throw new Error('Failed to load vendors');
     VENDORS = await vendorsResponse.json();
     console.log(`Loaded ${VENDORS.length} vendors`);
 
     // Load countries from relative path to ensure it works in different environments
-    const countriesResponse = await fetch('/data/countries.json');
+    const countriesResponse = await fetch('data/countries.json');
     if (!countriesResponse.ok) throw new Error('Failed to load countries');
     COUNTRIES = await countriesResponse.json();
     console.log(`Loaded ${COUNTRIES.length} countries`);
 
     // Load modules from relative path to ensure it works in different environments
-    const modulesResponse = await fetch('/data/modules.json');
+    const modulesResponse = await fetch('data/modules.json');
     if (!modulesResponse.ok) throw new Error('Failed to load modules');
     MODULE_CATEGORIES = await modulesResponse.json();
     console.log(`Loaded ${MODULE_CATEGORIES.length} module categories`);
