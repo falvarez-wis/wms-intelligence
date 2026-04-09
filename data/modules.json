@@ -1,0 +1,64 @@
+[
+  {
+    "cat": "Operaciones Core",
+    "modules": [
+      { "id": "receiving", "name": "Recepción / Inbound", "desc": "Gestión de recepciones, ASN, dock scheduling" },
+      { "id": "putaway", "name": "Putaway inteligente", "desc": "Reglas de ubicación, slotting dinámico" },
+      { "id": "pick_pack", "name": "Pick & Pack", "desc": "Picking dirigido, packing, consolidación" },
+      { "id": "shipping", "name": "Shipping / Outbound", "desc": "Gestión de embarques, manifests, etiquetado" },
+      { "id": "cross_docking", "name": "Cross-docking", "desc": "Transfer directo recepción→embarque" },
+      { "id": "returns", "name": "Devoluciones (RMA)", "desc": "Gestión de retornos y reacondicionamiento" }
+    ]
+  },
+  {
+    "cat": "Gestión Avanzada",
+    "modules": [
+      { "id": "wave_planning", "name": "Wave planning", "desc": "Agrupación inteligente de órdenes" },
+      { "id": "task_interleaving", "name": "Task interleaving", "desc": "Entrelazado de tareas para optimizar rutas" },
+      { "id": "labor_mgmt", "name": "Labor Management (LMS)", "desc": "Standards, incentivos, productividad" },
+      { "id": "slotting", "name": "Slotting optimization", "desc": "Optimización de ubicaciones por velocidad" },
+      { "id": "yard_mgmt", "name": "Yard Management (YMS)", "desc": "Control de patios, citas, puertas" },
+      { "id": "kitting", "name": "Kitting / Ensamblado", "desc": "Armado de kits y valor agregado" },
+      { "id": "value_added", "name": "Value Added Services", "desc": "Etiquetado, personalización, VAS" }
+    ]
+  },
+  {
+    "cat": "3PL & Multi-tenant",
+    "modules": [
+      { "id": "billing_3pl", "name": "Facturación 3PL", "desc": "Billing por actividad, contratos, tarifas" },
+      { "id": "multi_site", "name": "Multi-sitio / red", "desc": "Visibilidad y gestión multi-almacén" },
+      { "id": "multi_tenant", "name": "Multi-tenant SaaS", "desc": "Aislamiento de datos por cliente" }
+    ]
+  },
+  {
+    "cat": "Tecnología & Automatización",
+    "modules": [
+      { "id": "rf_voice", "name": "RF / Voice picking", "desc": "Terminales RF, voice-directed, wearables" },
+      { "id": "robotics", "name": "Robótica / AMR", "desc": "Integración con robots, AGV, conveyors" },
+      { "id": "wcs_automation", "name": "WCS / Automatización", "desc": "Control de sistemas automáticos" },
+      { "id": "iot_sensors", "name": "IoT / Sensores", "desc": "Temperatura, tracking, sensórica" },
+      { "id": "ai_forecasting", "name": "AI / ML forecasting", "desc": "Predicción, optimización por ML" },
+      { "id": "blockchain", "name": "Blockchain / Trazabilidad", "desc": "Track & trace, serialización" }
+    ]
+  },
+  {
+    "cat": "Integraciones",
+    "modules": [
+      { "id": "erp_sap", "name": "Integración SAP", "desc": "Conector nativo SAP ERP/S4HANA" },
+      { "id": "erp_oracle", "name": "Integración Oracle", "desc": "Conector Oracle ERP/NetSuite" },
+      { "id": "ecommerce_shopify", "name": "E-commerce (Shopify/etc)", "desc": "Conectores marketplaces y DTC" },
+      { "id": "edifact_edi", "name": "EDI / EDIFACT", "desc": "Intercambio electrónico de datos" },
+      { "id": "api_rest", "name": "API REST/GraphQL", "desc": "APIs modernas para integración custom" },
+      { "id": "carrier_integration", "name": "Carriers / Couriers", "desc": "UPS, FedEx, DHL, rates, labels" }
+    ]
+  },
+  {
+    "cat": "Plataforma",
+    "modules": [
+      { "id": "public_cloud", "name": "Cloud público (SaaS)", "desc": "AWS, Azure, GCP — multi-tenant" },
+      { "id": "on_premise", "name": "On-premise / privado", "desc": "Instalación local o cloud privado" },
+      { "id": "mobile_app", "name": "App móvil", "desc": "iOS/Android para operarios y managers" },
+      { "id": "reporting_analytics", "name": "Reporting & Analytics", "desc": "Dashboards, KPIs, BI integrado" }
+    ]
+  }
+]

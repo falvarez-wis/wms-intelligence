@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WMS Intelligence — Competitive Landscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<style>
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --surface2: #181b22;
+  --surface3: #1f2330;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8eaf0;
+  --text2: #8b90a0;
+  --text3: #555b6e;
+  --accent: #4fffb0;
+  --accent2: #00c4ff;
+  --accent3: #ff6b6b;
+  --accent4: #ffd166;
+  --purple: #a78bfa;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Lora', serif;
+  --font-mono: 'DM Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; }
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,12,16,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 2rem;
+  height: 56px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800; font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.logo span { color: var(--accent); }
+.nav-tabs {
+  display: flex; gap: 2px;
+  list-style: none;
+}
+.nav-tabs li a {
+  display: block; padding: 6px 14px;
+  font-family: var(--font-display); font-size: 13px; font-weight: 600;
+  color: var(--text2); text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.nav-tabs li a:hover { color: var(--text); background: var(--surface2); }
+.nav-tabs li a.active { color: var(--accent); background: rgba(79,255,176,0.08); }
+.header-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.btn {
+  font-family: var(--font-display); font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 6px; border: none; cursor: pointer;
+  transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border2); }
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+.btn-accent { background: var(--accent); color: #000; }
+.btn-accent:hover { background: #3de89e; }
+.btn-ai { background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(0,196,255,0.2)); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+.btn-ai:hover { background: linear-gradient(135deg, rgba(167,139,250,0.3), rgba(0,196,255,0.3)); }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 2rem; max-width: 1400px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ── PAGE TITLE BLOCK ── */
+.page-intro {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 2rem; gap: 2rem;
+}
+.page-intro h1 {
+  font-family: var(--font-display); font-size: 28px; font-weight: 800;
+  letter-spacing: -0.03em; color: var(--text);
+  line-height: 1.2;
+}
+.page-intro h1 em { font-style: normal; color: var(--accent); }
+.page-intro p { color: var(--text2); font-size: 14px; margin-top: 6px; max-width: 540px; }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.stat-card .label { font-family: var(--font-mono); font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+.stat-card .value { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; }
+.stat-card .value.green { color: var(--accent); }
+.stat-card .value.blue { color: var(--accent2); }
+.stat-card .value.yellow { color: var(--accent4); }
+.stat-card .value.purple { color: var(--purple); }
+.stat-card .sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* ── VENDOR GRID ── */
+.vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.vendor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.vendor-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--card-accent, var(--accent));
+  opacity: 0.6;
+}
+.vendor-card:hover { border-color: var(--border2); background: var(--surface2); transform: translateY(-1px); }
+.vendor-card.selected { border-color: var(--accent); background: rgba(79,255,176,0.04); }
+.vendor-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.vendor-logo {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--surface3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 14px; font-weight: 800;
+  flex-shrink: 0;
+  color: var(--card-accent, var(--accent));
+}
+.vendor-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.vendor-category {
+  font-family: var(--font-mono); font-size: 10px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px;
+}
+.vendor-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tag {
+  font-family: var(--font-mono); font-size: 10px;
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--surface3); color: var(--text2);
+  border: 1px solid var(--border);
+}
+.tag.rev { color: var(--accent4); border-color: rgba(255,209,102,0.2); background: rgba(255,209,102,0.07); }
+.tag.market { color: var(--accent2); border-color: rgba(0,196,255,0.2); background: rgba(0,196,255,0.07); }
+.vendor-desc { font-size: 13px; color: var(--text2); line-height: 1.5; margin-bottom: 12px; }
+.coverage-bar { margin-top: 8px; }
+.coverage-label { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--text3); margin-bottom: 4px; }
+.bar-track { height: 3px; background: var(--surface3); border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; background: var(--card-accent, var(--accent)); transition: width 0.6s ease; }
+.vendor-select-check {
+  position: absolute; top: 12px; right: 12px;
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all 0.15s;
+}
+.vendor-card.selected .vendor-select-check {
+  background: var(--accent); border-color: var(--accent); color: #000;
+}
+.vendor-source { font-family: var(--font-mono); font-size: 10px; color: var(--text3); margin-top: 10px; }
+.vendor-source a { color: var(--text3); text-decoration: none; border-bottom: 1px solid var(--border); }
+.vendor-source a:hover { color: var(--text2); }
+
+/* ── COMPARE SECTION ── */
+.compare-toolbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.compare-toolbar .selected-pills { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11px;
+  padding: 4px 10px; border-radius: 20px;
+  background: var(--surface2); border: 1px solid var(--border2); color: var(--text);
+}
+.pill .remove { cursor: pointer; color: var(--text3); font-size: 14px; line-height: 1; }
+.pill .remove:hover { color: var(--accent3); }
+.compare-hint { font-size: 13px; color: var(--text3); font-style: italic; }
+
+/* ── MODULE COMPARE TABLE ── */
+.module-table-wrap { overflow-x: auto; }
+.module-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+.module-table th {
+  font-family: var(--font-display); font-size: 12px; font-weight: 700;
+  padding: 10px 14px; text-align: left;
+  background: var(--surface2); color: var(--text2);
+  border-bottom: 1px solid var(--border2);
+  white-space: nowrap;
+  position: sticky; top: 0;
+}
+.module-table th:first-child { color: var(--text2); font-family: var(--font-display); font-weight: 700; font-size: 12px; }
+.module-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.module-table tr:hover td { background: rgba(255,255,255,0.02); }
+.module-table .cat-row td {
+  background: var(--surface);
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 6px 14px;
+}
+.check-full { color: var(--accent); font-size: 16px; }
+.check-partial { color: var(--accent4); font-size: 16px; }
+.check-none { color: var(--surface3); font-size: 16px; }
+.module-name { color: var(--text); }
+.module-desc { font-size: 11px; color: var(--text3); }
+
+/* ── MAP SECTION ── */
+.country-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+}
+#world-map {
+  width: 100%; height: 600px; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 2rem;
+}
+.leaflet-container {
+  background: var(--surface2); font-family: var(--font-body);
+}
+.leaflet-popup-content-wrapper {
+  background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text); border-radius: var(--radius);
+}
+.leaflet-popup-tip {
+  background: var(--surface) !important;
+}
+.map-legend {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 13px;
+}
+.map-legend-item {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+}
+.map-legend-color {
+  width: 20px; height: 20px; border-radius: 3px;
+}
+.country-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem;
+}
+.country-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+.flag { font-size: 18px; }
+.country-vendors { display: flex; flex-direction: column; gap: 4px; }
+.country-vendor-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+/* ── VENDOR HQ MARKERS ── */
+.vendor-hq-marker {
+  background: transparent !important;
+  border: none !important;
+}
+.country-vendor-name { color: var(--text2); }
+.presence-dots { display: flex; gap: 3px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--surface3); }
+.dot.active { background: var(--accent); }
+
+/* ── AI PANEL ── */
+.ai-panel {
+  background: var(--surface);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.ai-panel-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
+}
+.ai-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, rgba(167,139,250,0.3), rgba(0,196,255,0.3));
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.ai-panel-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.ai-panel-sub { font-size: 12px; color: var(--text3); }
+.ai-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+.ai-input-row { display: flex; gap: 8px; }
+.ai-input {
+  flex: 1; background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--text); font-family: var(--font-body); font-size: 14px;
+  outline: none;
+}
+.ai-input:focus { border-color: rgba(167,139,250,0.4); }
+.ai-input::placeholder { color: var(--text3); }
+.ai-output {
+  margin-top: 1rem; padding: 1rem;
+  background: var(--surface2); border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 13px; color: var(--text2); line-height: 1.6;
+  white-space: pre-wrap;
+  display: none;
+}
+.ai-output.visible { display: block; }
+.ai-output .thinking { color: var(--text3); font-style: italic; font-family: var(--font-mono); font-size: 12px; }
+.json-panel {
+  margin-top: 1rem;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem;
+  display: none;
+}
+.json-panel.visible { display: block; }
+.json-panel textarea {
+  width: 100%; background: transparent; border: none; outline: none;
+  color: var(--accent); font-family: var(--font-mono); font-size: 12px;
+  resize: vertical; min-height: 200px; line-height: 1.5;
+}
+.json-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+/* ── FILTERS ── */
+.filter-row { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+.filter-btn {
+  font-family: var(--font-mono); font-size: 11px;
+  padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border2);
+  background: transparent; color: var(--text2); cursor: pointer; transition: all 0.15s;
+}
+.filter-btn:hover { background: var(--surface2); color: var(--text); }
+.filter-btn.active { background: rgba(79,255,176,0.1); border-color: var(--accent); color: var(--accent); }
+.filter-search {
+  flex: 1; max-width: 260px; background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 6px; padding: 5px 12px; color: var(--text); font-size: 13px; outline: none;
+  font-family: var(--font-body);
+}
+.filter-search::placeholder { color: var(--text3); }
+.filter-search:focus { border-color: var(--border2); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 760px; max-height: 85vh;
+  overflow-y: auto; padding: 2rem;
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text2); cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { color: var(--text); background: var(--surface3); }
+.modal h2 { font-family: var(--font-display); font-size: 22px; font-weight: 800; margin-bottom: 0.5rem; }
+.modal-section { margin-top: 1.5rem; }
+.modal-section h3 { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.client-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.client-tag { font-size: 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 5px; padding: 3px 10px; color: var(--text2); }
+.module-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.module-pill {
+  font-size: 11px; font-family: var(--font-mono);
+  padding: 3px 10px; border-radius: 4px;
+}
+.module-pill.full { background: rgba(79,255,176,0.1); color: var(--accent); border: 1px solid rgba(79,255,176,0.2); }
+.module-pill.partial { background: rgba(255,209,102,0.1); color: var(--accent4); border: 1px solid rgba(255,209,102,0.2); }
+.module-pill.none { background: var(--surface2); color: var(--text3); border: 1px solid var(--border); }
+.country-presence-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.country-tag { font-size: 12px; padding: 3px 10px; border-radius: 5px; background: rgba(0,196,255,0.08); color: var(--accent2); border: 1px solid rgba(0,196,255,0.15); }
+
+/* ── LEGEND ── */
+.legend { display: flex; gap: 16px; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--text3); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.vendor-card { animation: fadeIn 0.3s ease both; }
+.vendor-card:nth-child(1) { animation-delay: 0.02s; }
+.vendor-card:nth-child(2) { animation-delay: 0.04s; }
+.vendor-card:nth-child(3) { animation-delay: 0.06s; }
+.vendor-card:nth-child(4) { animation-delay: 0.08s; }
+.vendor-card:nth-child(5) { animation-delay: 0.10s; }
+.vendor-card:nth-child(6) { animation-delay: 0.12s; }
+.vendor-card:nth-child(7) { animation-delay: 0.14s; }
+.vendor-card:nth-child(8) { animation-delay: 0.16s; }
+.vendor-card:nth-child(9) { animation-delay: 0.18s; }
+.vendor-card:nth-child(10) { animation-delay: 0.20s; }
+
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.loading-pulse { animation: pulse 1.2s infinite; }
+
+/* ── VOLUME CHART ── */
+.volume-chart { margin-top: 1rem; }
+.vol-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.vol-name { font-family: var(--font-display); font-size: 12px; font-weight: 600; width: 120px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vol-bar-wrap { flex: 1; height: 20px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.vol-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding: 0 8px; transition: width 0.8s ease; }
+.vol-label { font-family: var(--font-mono); font-size: 10px; color: #000; font-weight: 500; white-space: nowrap; }
+.vol-revenue { font-family: var(--font-mono); font-size: 11px; color: var(--text3); width: 90px; text-align: right; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 1rem; }
+  .nav-tabs li a { padding: 6px 8px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">WMS<span>·</span>Intelligence</div>
+  <ul class="nav-tabs">
+    <li><a href="#" class="active" data-section="landscape">Landscape</a></li>
+    <li><a href="#" data-section="compare">Comparar</a></li>
+    <li><a href="#" data-section="presence">Presencia</a></li>
+    <li><a href="#" data-section="volumes">Volúmenes</a></li>
+    <li><a href="#" data-section="update">Actualizar con AI</a></li>
+  </ul>
+  <div class="header-right">
+    <button class="btn btn-ghost" onclick="exportJSON()">⬇ Exportar JSON</button>
+    <button class="btn btn-ai" onclick="switchSection('update')">✦ Actualizar con AI</button>
+  </div>
+</header>
+
+<!-- ═══════════ LANDSCAPE ═══════════ -->
+<section id="landscape" class="section active">
+  <div class="page-intro">
+    <div>
+      <h1>Landscape WMS <em>Global</em></h1>
+      <p>Top vendors de Warehouse Management Systems · datos actualizados 2024–2025 · haz click en una tarjeta para ver el detalle, o seleccioná varios para comparar.</p>
+    </div>
+    <button class="btn btn-accent" onclick="switchSection('compare')">Comparar seleccionados →</button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="label">Mercado global WMS</div>
+      <div class="value green">$5.1B</div>
+      <div class="sub">2024 · CAGR 16% a 2030</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Vendors cubiertos</div>
+      <div class="value blue" id="stat-vendors">10</div>
+      <div class="sub">Top actores por market share</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Módulos evaluados</div>
+      <div class="value yellow">47</div>
+      <div class="sub">Funcionalidades WMS core + ext.</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Países con presencia</div>
+      <div class="value purple">62</div>
+      <div class="sub">Implementaciones documentadas</div>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <input class="filter-search" type="text" placeholder="Buscar vendor..." id="search-input" oninput="filterVendors()">
+    <button class="filter-btn active" data-cat="all" onclick="setCat(this,'all')">Todos</button>
+    <button class="filter-btn" data-cat="Tier 1" onclick="setCat(this,'Tier 1')">Tier 1</button>
+    <button class="filter-btn" data-cat="Tier 2" onclick="setCat(this,'Tier 2')">Tier 2</button>
+    <button class="filter-btn" data-cat="Cloud-native" onclick="setCat(this,'Cloud-native')">Cloud-native</button>
+    <button class="filter-btn" data-cat="Open Source" onclick="setCat(this,'Open Source')">Open Source</button>
+  </div>
+
+  <div class="vendor-grid" id="vendor-grid"></div>
+</section>
+
+<!-- ═══════════ COMPARE ═══════════ -->
+<section id="compare" class="section">
+  <div class="page-intro">
+    <div>
+      <h1>Comparar <em>módulos</em></h1>
+      <p>Seleccioná vendors desde "Landscape" para agregar a la comparación. Se muestran todos los módulos con soporte nativo, parcial o no disponible.</p>
+    </div>
+  </div>
+
+  <div class="compare-toolbar">
+    <div class="selected-pills" id="compare-pills"></div>
+    <button class="btn btn-ghost" onclick="clearSelection()">Limpiar selección</button>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="check-full">●</span> Nativo / completo</div>
+    <div class="legend-item"><span class="check-partial">●</span> Parcial / add-on</div>
+    <div class="legend-item"><span class="check-none">●</span> No disponible</div>
+  </div>
+
+  <div class="module-table-wrap">
+    <table class="module-table" id="module-table">
+      <thead id="module-thead"></thead>
+      <tbody id="module-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════ PRESENCIA ═══════════ -->
+<section id="presence" class="section">
+  <div class="page-intro">
+    <div>
+      <h1>Presencia <em>por país</em></h1>
+      <p>Bases de operación, oficinas y partners por región. Intensidad de presencia: operaciones directas, partner network, o sólo clientes.</p>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-region="all" onclick="setRegion(this,'all')">Todos</button>
+    <button class="filter-btn" data-region="AMER" onclick="setRegion(this,'AMER')">Américas</button>
+    <button class="filter-btn" data-region="EMEA" onclick="setRegion(this,'EMEA')">EMEA</button>
+    <button class="filter-btn" data-region="APAC" onclick="setRegion(this,'APAC')">APAC</button>
+  </div>
+
+  <div id="world-map"></div>
+
+  <div class="map-legend" id="map-legend"></div>
+
+  <div class="country-grid" id="country-grid"></div>
+</section>
+
+<!-- ═══════════ VOLÚMENES ═══════════ -->
+<section id="volumes" class="section">
+  <div class="page-intro">
+    <div>
+      <h1>Volúmenes <em>de mercado</em></h1>
+      <p>Revenue estimado WMS, número de clientes, crecimiento anual y posicionamiento competitivo según reportes públicos y analistas (Gartner, IDC, G2).</p>
+    </div>
+  </div>
+
+  <div class="volume-chart" id="volume-chart"></div>
+
+  <div style="margin-top:2rem;">
+    <div class="stats-bar" style="grid-template-columns: repeat(3,1fr); margin-bottom:1.5rem;">
+      <div class="stat-card">
+        <div class="label">Líder por revenue</div>
+        <div class="value" style="font-size:18px; color:var(--accent4);">Manhattan Associates</div>
+        <div class="sub">~$940M revenue total 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Mayor base de clientes</div>
+        <div class="value" style="font-size:18px; color:var(--accent2);">SAP EWM</div>
+        <div class="sub">>5.000 clientes activos</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Mayor crecimiento</div>
+        <div class="value" style="font-size:18px; color:var(--accent);">Deposco</div>
+        <div class="sub">~35% YoY 2023–2024</div>
+      </div>
+    </div>
+    <div id="vol-detail-table"></div>
+  </div>
+</section>
+
+<!-- ═══════════ ACTUALIZAR CON AI ═══════════ -->
+<section id="update" class="section">
+  <div class="page-intro">
+    <div>
+      <h1>Actualizar con <em>AI</em></h1>
+      <p>Dos modos: buscar información de un vendor usando Claude, o editar el JSON de datos directamente y reimportar.</p>
+    </div>
+  </div>
+
+  <div class="ai-panel">
+    <div class="ai-panel-header">
+      <div class="ai-icon">✦</div>
+      <div>
+        <div class="ai-panel-title">Buscar y agregar vendor</div>
+        <div class="ai-panel-sub">Claude buscará información pública y estructurará los datos en el formato de la plataforma</div>
+      </div>
+    </div>
+    <div class="ai-actions">
+      <button class="btn btn-ai" onclick="aiSearch('actualiza todos los vendors con información de 2024-2025')">↺ Actualizar todos</button>
+      <button class="btn btn-ai" onclick="aiSearchPrompt()">+ Agregar nuevo vendor</button>
+      <button class="btn btn-ai" onclick="aiSearch('analiza gaps de cobertura entre los vendors del dataset')">⚡ Analizar gaps</button>
+    </div>
+    <div class="ai-input-row">
+      <input class="ai-input" type="text" id="ai-query" placeholder='Ej: "buscar datos de Infor WMS 2025" o "agregar Blue Yonder al dataset"'>
+      <button class="btn btn-ai" onclick="runAiQuery()">Buscar ✦</button>
+    </div>
+    <div class="ai-output" id="ai-output"></div>
+  </div>
+
+  <div class="ai-panel" style="border-color: rgba(255,209,102,0.2);">
+    <div class="ai-panel-header">
+      <div class="ai-icon" style="background: linear-gradient(135deg, rgba(255,209,102,0.2), rgba(255,107,107,0.2));">{ }</div>
+      <div>
+        <div class="ai-panel-title">Editar JSON de datos</div>
+        <div class="ai-panel-sub">Exportá, editá manualmente o con AI, y reimportá para actualizar la plataforma</div>
+      </div>
+    </div>
+    <div class="ai-actions">
+      <button class="btn btn-ghost" onclick="showJSON()">Ver JSON completo</button>
+      <button class="btn btn-accent" onclick="manualAddVendorPrompt()">+ Agregar manualmente</button>
+      <button class="btn btn-accent" onclick="importFromJSONPrompt()">📋 Importar JSON</button>
+      <button class="btn btn-ghost" onclick="hideJSON()">Cerrar</button>
+    </div>
+    <div class="json-panel" id="json-panel">
+      <textarea id="json-editor"></textarea>
+      <div class="json-actions">
+        <button class="btn btn-accent" onclick="importJSON()">↑ Importar y aplicar</button>
+        <button class="btn btn-ghost" onclick="copyJSON()">Copiar al portapapeles</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+    <h3 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text2); margin-bottom: 1rem;">Formato de datos — estructura del JSON</h3>
+    <pre style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); line-height: 1.6; overflow-x: auto;">[
+  {
+    "id": "manhattan",
+    "name": "Manhattan Associates",
+    "category": "Tier 1",
+    "logo": "MA",
+    "accent": "#4fffb0",
+    "founded": 1990,
+    "hq": "Atlanta, EE.UU.",
+    "revenue_wms_usd_m": 520,
+    "customers": 1200,
+    "growth_pct": 22,
+    "market_share_pct": 10.2,
+    "description": "Líder del mercado WMS cloud-nativo. Fuerte en retail omnicanal, 3PL y e-commerce de alto volumen. Suite unificada con OMS y TMS.",
+    "strengths": [
+      "Omnicanal / OMS integrado",
+      "Cloud-native SaaS",
+      "Alta escalabilidad",
+      "UI moderna"
+    ],
+    "notable_clients": [
+      "PVH Corp",
+      "Abercrombie & Fitch",
+      "Duluth Trading",
+      "NIKE",
+      "Gap",
+      "Hasbro",
+      "Dollar Tree"
+    ],
+    "countries": [
+      "US",
+      "CA",
+      "GB",
+      "DE",
+      "FR",
+      "AU",
+      "NL",
+      "SE",
+      "ES",
+      "ZA",
+      "BR",
+      "SG"
+    ],
+    "modules": [
+      {
+        "module": "receiving",
+        "value": "full"
+      },
+      {
+        "module": "putaway",
+        "value": "full"
+      },
+      {
+        "module": "pick_pack",
+        "value": "full"
+      },
+      {
+        "module": "shipping",
+        "value": "full"
+      },
+      {
+        "module": "labor_mgmt",
+        "value": "full"
+      },
+      {
+        "module": "slotting",
+        "value": "full"
+      },
+      {
+        "module": "yard_mgmt",
+        "value": "full"
+      },
+      {
+        "module": "billing_3pl",
+        "value": "full"
+      },
+      {
+        "module": "wave_planning",
+        "value": "full"
+      },
+      {
+        "module": "task_interleaving",
+        "value": "full"
+      },
+      {
+        "module": "rf_voice",
+        "value": "full"
+      },
+      {
+        "module": "robotics",
+        "value": "full"
+      },
+      {
+        "module": "returns",
+        "value": "full"
+      },
+      {
+        "module": "kitting",
+        "value": "full"
+      },
+      {
+        "module": "value_added",
+        "value": "full"
+      },
+      {
+        "module": "cross_docking",
+        "value": "full"
+      },
+      {
+        "module": "multi_site",
+        "value": "full"
+      },
+      {
+        "module": "blockchain",
+        "value": "partial"
+      },
+      {
+        "module": "ai_forecasting",
+        "value": "full"
+      },
+      {
+        "module": "iot_sensors",
+        "value": "partial"
+      },
+      {
+        "module": "edifact_edi",
+        "value": "full"
+      },
+      {
+        "module": "api_rest",
+        "value": "full"
+      },
+      {
+        "module": "erp_sap",
+        "value": "full"
+      },
+      {
+        "module": "erp_oracle",
+        "value": "full"
+      },
+      {
+        "module": "ecommerce_shopify",
+        "value": "full"
+      },
+      {
+        "module": "carrier_integration",
+        "value": "full"
+      },
+      {
+        "module": "wcs_automation",
+        "value": "full"
+      },
+      {
+        "module": "reporting_analytics",
+        "value": "full"
+      },
+      {
+        "module": "mobile_app",
+        "value": "full"
+      },
+      {
+        "module": "public_cloud",
+        "value": "full"
+      },
+      {
+        "module": "on_premise",
+        "value": "none"
+      },
+      {
+        "module": "multi_tenant",
+        "value": "full"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Gartner Magic Quadrant WMS 2024",
+        "url": "https://www.gartner.com/en/documents/wms-magic-quadrant"
+      },
+      {
+        "label": "Manhattan Associates IR",
+        "url": "https://ir.manh.com"
+      }
+    ]
+  }
+  ]</pre>
+  </div>
+</section>
+
+<!-- ═══════════ MODAL DETALLE ═══════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA LOADING
+// ═══════════════════════════════════════════════
+let VENDORS = [];
+let COUNTRIES = [];
+let MODULE_CATEGORIES = [];
+
+// Load all data from server
+async function initData() {
+  try {
+    console.log('Loading data from server...');
+
+    // Load vendors from relative path to ensure it works in different environments
+    const vendorsResponse = await fetch('/data/vendors.json');
+    if (!vendorsResponse.ok) throw new Error('Failed to load vendors');
+    VENDORS = await vendorsResponse.json();
+    console.log(`Loaded ${VENDORS.length} vendors`);
+
+    // Load countries from relative path to ensure it works in different environments
+    const countriesResponse = await fetch('/data/countries.json');
+    if (!countriesResponse.ok) throw new Error('Failed to load countries');
+    COUNTRIES = await countriesResponse.json();
+    console.log(`Loaded ${COUNTRIES.length} countries`);
+
+    // Load modules from relative path to ensure it works in different environments
+    const modulesResponse = await fetch('/data/modules.json');
+    if (!modulesResponse.ok) throw new Error('Failed to load modules');
+    MODULE_CATEGORIES = await modulesResponse.json();
+    console.log(`Loaded ${MODULE_CATEGORIES.length} module categories`);
+
+    // Initialize the application
+    renderVendors();
+    renderPresence();
+
+  } catch (error) {
+    console.error('Error loading data:', error);
+    alert('Error cargando datos del servidor. Asegúrate de que el servidor esté ejecutándose en el puerto 3000.');
+  }
+}
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let selectedVendors = new Set();
+let currentCat = 'all';
+let currentRegion = 'all';
+
+// ═══════════════════════════════════════════════
+// RENDER: VENDOR GRID
+// ═══════════════════════════════════════════════
+function renderVendors() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const grid = document.getElementById('vendor-grid');
+  const vendors = VENDORS.filter(v => {
+    const matchCat = currentCat === 'all' || v.category === currentCat;
+    const matchQ = !q || v.name.toLowerCase().includes(q) || v.description.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  document.getElementById('stat-vendors').textContent = VENDORS.length;
+
+  grid.innerHTML = vendors.map(v => {
+    const fullCount = v.modules.filter(m => m.value === 'full').length;
+    const total = v.modules.length;
+    const pct = Math.round((fullCount / total) * 100);
+    const isSelected = selectedVendors.has(v.id);
+    return `
+    <div class="vendor-card ${isSelected ? 'selected' : ''}" 
+         style="--card-accent: ${v.accent}"
+         onclick="toggleVendor('${v.id}', event)"
+         ondblclick="openVendorModal('${v.id}')">
+      <div class="vendor-select-check">${isSelected ? '✓' : ''}</div>
+      <div class="vendor-header">
+        <div class="vendor-logo">${v.logo}</div>
+        <div>
+          <div class="vendor-name">${v.name}</div>
+          <div class="vendor-category">${v.category} · ${v.hq}</div>
+        </div>
+      </div>
+      <div class="vendor-meta">
+        <span class="tag">${v.founded}</span>
+        <span class="tag rev">$${v.revenue_wms_usd_m}M WMS</span>
+        <span class="tag market">${v.market_share_pct}% share</span>
+        <span class="tag">${v.customers.toLocaleString()} clientes</span>
+      </div>
+      <div class="vendor-desc">${v.description}</div>
+      <div class="coverage-bar">
+        <div class="coverage-label">
+          <span>Cobertura de módulos</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div>
+      </div>
+      <div class="vendor-source">
+        ${v.sources.map(s => `<a href="${s.url}" target="_blank" onclick="event.stopPropagation()">${s.label}</a>`).join(' · ')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterVendors() { renderVendors(); }
+
+function setCat(btn, cat) {
+  currentCat = cat;
+  document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderVendors();
+}
+
+function toggleVendor(id, e) {
+  if (e && e.detail === 2) return;
+  if (selectedVendors.has(id)) selectedVendors.delete(id);
+  else selectedVendors.add(id);
+  renderVendors();
+  renderComparePills();
+}
+
+// ═══════════════════════════════════════════════
+// RENDER: COMPARE
+// ═══════════════════════════════════════════════
+function renderComparePills() {
+  const container = document.getElementById('compare-pills');
+  const arr = Array.from(selectedVendors);
+  if (arr.length === 0) {
+    container.innerHTML = '<span class="compare-hint">Seleccioná vendors desde el Landscape para comparar</span>';
+  } else {
+    container.innerHTML = arr.map(id => {
+      const v = VENDORS.find(x => x.id === id);
+      return `<span class="pill" style="border-color: ${v.accent}40; color: ${v.accent}">
+        ${v.name}
+        <span class="remove" onclick="removeFromCompare('${id}')">×</span>
+      </span>`;
+    }).join('');
+  }
+  renderModuleTable();
+}
+
+function removeFromCompare(id) {
+  selectedVendors.delete(id);
+  renderVendors();
+  renderComparePills();
+}
+
+function clearSelection() {
+  selectedVendors.clear();
+  renderVendors();
+  renderComparePills();
+}
+
+// ═══════════════════════════════════════════════
+// MODULE HELPERS
+// ═══════════════════════════════════════════════
+function getModuleValue(vendor, moduleId) {
+  // Soporte para ambos formatos: array y objeto legacy
+  if (Array.isArray(vendor.modules)) {
+    const mod = vendor.modules.find(m => m.module === moduleId);
+    return mod ? mod.value : 'none';
+  }
+  // Formato legacy (objeto)
+  return vendor.modules[moduleId] || 'none';
+}
+
+function renderModuleTable() {
+  const arr = Array.from(selectedVendors).map(id => VENDORS.find(v => v.id === id));
+  const thead = document.getElementById('module-thead');
+  const tbody = document.getElementById('module-tbody');
+
+  if (arr.length === 0) {
+    thead.innerHTML = '';
+    tbody.innerHTML = `<tr><td colspan="2" style="text-align:center; color: var(--text3); padding: 3rem; font-style: italic;">Seleccioná al menos un vendor desde Landscape</td></tr>`;
+    return;
+  }
+
+  thead.innerHTML = `<tr>
+    <th>Módulo / Funcionalidad</th>
+    ${arr.map(v => `<th style="color: ${v.accent}">${v.name}</th>`).join('')}
+  </tr>`;
+
+  let rows = '';
+  MODULE_CATEGORIES.forEach(cat => {
+    rows += `<tr class="cat-row"><td colspan="${arr.length + 1}">${cat.cat}</td></tr>`;
+    cat.modules.forEach(mod => {
+      const cells = arr.map(v => {
+        const val = getModuleValue(v, mod.id);
+        if (val === 'full') return `<td style="text-align:center"><span class="check-full" title="Nativo / completo">●</span></td>`;
+        if (val === 'partial') return `<td style="text-align:center"><span class="check-partial" title="Parcial / add-on">●</span></td>`;
+        return `<td style="text-align:center"><span class="check-none" title="No disponible">○</span></td>`;
+      }).join('');
+      rows += `<tr>
+        <td><div class="module-name">${mod.name}</div><div class="module-desc">${mod.desc}</div></td>
+        ${cells}
+      </tr>`;
+    });
+  });
+  tbody.innerHTML = rows;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER: PRESENCE WITH INTERACTIVE MAP
+// ═══════════════════════════════════════════════
+let presenceMap = null;
+let countryVendorMap = {};
+
+function buildCountryVendorMap() {
+  countryVendorMap = {};
+  COUNTRIES.forEach(country => {
+    const vendors = VENDORS.filter(v => v.countries.includes(country.code));
+    if (vendors.length > 0) {
+      countryVendorMap[country.code] = vendors.map(v => ({
+        name: v.name,
+        market_share: v.market_share_pct,
+        revenue: v.revenue_wms_usd_m,
+        growth: v.growth_pct,
+        accent: v.accent,
+        relevance: v.market_share_pct + (v.growth_pct / 100)
+      })).sort((a, b) => b.relevance - a.relevance);
+    }
+  });
+}
+
+function getCountryColor(countryCode) {
+  const vendors = countryVendorMap[countryCode];
+  if (!vendors || vendors.length === 0) return '#555b6e';
+  return vendors[0].accent;
+}
+
+function initializePresenceMap() {
+  if (!window.L) {
+    console.warn('Leaflet not loaded yet, retrying...');
+    setTimeout(initializePresenceMap, 100);
+    return;
+  }
+  if (presenceMap) presenceMap.remove();
+  
+  presenceMap = L.map('world-map').setView([20, 0], 3);
+  
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
+    attribution: '©OpenStreetMap, ©CartoDB',
+    noWrap: true
+  }).addTo(presenceMap);
+  
+  // Cargar GeoJSON de países
+  fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson')
+    .then(r => r.json())
+    .then(geojson => {
+      L.geoJson(geojson, {
+        style: (feature) => {
+          const code = feature.properties.ISO_A2;
+          const color = getCountryColor(code);
+          return {
+            fillColor: color,
+            weight: 1,
+            opacity: 0.3,
+            color: '#888',
+            dashArray: '3',
+            fillOpacity: 0.5
+          };
+        },
+        onEachFeature: (feature, layer) => {
+          const code = feature.properties.ISO_A2;
+          const name = feature.properties.NAME_EN;
+          const vendors = countryVendorMap[code];
+          
+          let popupContent = `<strong>${name}</strong><br/>`;
+          if (vendors && vendors.length > 0) {
+            popupContent += `<small>${vendors.map(v => 
+              `<div style="color: ${v.accent}; margin: 2px 0;">
+                <strong>${v.name}</strong>
+              </div>`
+            ).join('')}</small>`;
+          } else {
+            popupContent += '<small style="color: #999;">Sin presencia registrada</small>';
+          }
+          
+          layer.bindPopup(popupContent);
+          layer.on('mouseover', function() {
+            this.setStyle({ fillOpacity: 0.8, weight: 2 });
+          });
+          layer.on('mouseout', function() {
+            this.setStyle({ fillOpacity: 0.5, weight: 1 });
+          });
+        }
+      }).addTo(presenceMap);
+      
+      // Agregar marcadores de HQ de vendors
+      addVendorHQMarkers(presenceMap);
+    })
+    .catch(err => console.error('Error cargando mapa:', err));
+}
+
+function addVendorHQMarkers(map) {
+  if (!VENDORS || VENDORS.length === 0) {
+    console.warn('VENDORS data not loaded yet, skipping HQ markers');
+    return;
+  }
+  
+  VENDORS.forEach(vendor => {
+    const coords = HQ_COORDINATES[vendor.hq];
+    if (!coords) return; // Skip if no coordinates for this HQ
+    
+    // Create custom marker icon
+    const markerIcon = L.divIcon({
+      className: 'vendor-hq-marker',
+      html: `<div style="background: ${vendor.accent}; border: 2px solid white; border-radius: 50%; width: 16px; height: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+      iconSize: [16, 16],
+      iconAnchor: [8, 8]
+    });
+    
+    const marker = L.marker(coords, { icon: markerIcon }).addTo(map);
+    
+    // Create popup content
+    const popupContent = `
+      <div style="font-family: var(--font-display); max-width: 250px;">
+        <div style="display: flex; align-items: center; margin-bottom: 8px;">
+          <div style="width: 32px; height: 32px; background: ${vendor.accent}; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; margin-right: 10px;">${vendor.logo}</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">${vendor.name}</div>
+            <div style="font-size: 12px; color: #666;">${vendor.category}</div>
+          </div>
+        </div>
+        <div style="margin-bottom: 8px;">
+          <div style="font-size: 12px; color: #666;">📍 ${vendor.hq}</div>
+          <div style="font-size: 12px; color: #666;">🏢 Fundado: ${vendor.founded}</div>
+        </div>
+        <div style="font-size: 13px; line-height: 1.4;">
+          ${vendor.description}
+        </div>
+      </div>
+    `;
+    
+    marker.bindPopup(popupContent);
+    
+    // Add hover effects
+    marker.on('mouseover', function() {
+      this.openPopup();
+    });
+    
+    marker.on('mouseout', function() {
+      this.closePopup();
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════
+// VENDOR HQ COORDINATES
+// ═══════════════════════════════════════════════
+const HQ_COORDINATES = {
+  "Atlanta, EE.UU.": [33.7490, -84.3880],
+  "Walldorf, Alemania": [49.2937, 8.6420],
+  "Austin, EE.UU.": [30.2672, -97.7431],
+  "Scottsdale, EE.UU.": [33.4942, -111.9261],
+  "Nueva York, EE.UU.": [40.7128, -74.0060],
+  "Hamburgo, Alemania": [53.5511, 9.9937],
+  "Coventry, Reino Unido": [52.4068, -1.5197],
+  "Chicago, EE.UU.": [41.8781, -87.6298],
+  "Bruselas, Bélgica": [50.8503, 4.3517],
+  "Montevideo, Uruguay": [-34.9011, -56.1645],
+  "Grenoble, Francia": [45.1885, 5.7245]
+};
+
+function renderPresence() {
+  buildCountryVendorMap();
+  initializePresenceMap();
+  
+  let filtered = currentRegion === 'all' 
+    ? COUNTRIES 
+    : COUNTRIES.filter(c => c.region === currentRegion);
+
+  // Actualizar leyenda
+  const legendVendors = VENDORS.slice(0, 8).sort((a, b) => b.market_share_pct - a.market_share_pct);
+  const legend = document.getElementById('map-legend');
+  legend.innerHTML = `<div style="font-weight: 700; margin-bottom: 10px; font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em;">Vendors por país</div>` + 
+    legendVendors.map(v => `
+      <div class="map-legend-item">
+        <div class="map-legend-color" style="background: ${v.accent};"></div>
+        <span>${v.name}</span>
+      </div>
+    `).join('');
+
+  // Grid de países
+  const grid = document.getElementById('country-grid');
+  grid.innerHTML = filtered.map(country => {
+    const vendors = VENDORS.filter(v => v.countries.includes(country.code));
+    if (vendors.length === 0) return '';
+    return `<div class="country-card">
+      <div class="country-name"><span class="flag">${country.flag}</span>${country.name} <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text3); font-weight:400;">${country.region}</span></div>
+      <div class="country-vendors">
+        ${vendors.map(v => `
+        <div class="country-vendor-row">
+          <span class="country-vendor-name" style="color: ${v.accent}">${v.name}</span>
+          <span class="tag" style="font-size:10px; padding: 1px 6px;">${v.category}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).filter(Boolean).join('');
+}
+
+function setRegion(btn, region) {
+  currentRegion = region;
+  document.querySelectorAll('[data-region]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPresence();
+}
+
+// ═══════════════════════════════════════════════
+// RENDER: VOLUMES
+// ═══════════════════════════════════════════════
+function renderVolumes() {
+  const sorted = [...VENDORS].sort((a, b) => b.revenue_wms_usd_m - a.revenue_wms_usd_m);
+  const max = sorted[0].revenue_wms_usd_m;
+  const chart = document.getElementById('volume-chart');
+  chart.innerHTML = sorted.map(v => {
+    const w = Math.round((v.revenue_wms_usd_m / max) * 100);
+    return `<div class="vol-row">
+      <div class="vol-name">${v.name}</div>
+      <div class="vol-bar-wrap">
+        <div class="vol-bar" style="width: ${w}%; background: ${v.accent}">
+          <span class="vol-label">$${v.revenue_wms_usd_m}M</span>
+        </div>
+      </div>
+      <div class="vol-revenue">+${v.growth_pct}% YoY</div>
+    </div>`;
+  }).join('');
+
+  const tbl = document.getElementById('vol-detail-table');
+  tbl.innerHTML = `<div style="overflow-x:auto">
+  <table style="width:100%; border-collapse:collapse; font-size:13px;">
+    <thead>
+      <tr style="border-bottom: 1px solid var(--border2)">
+        <th style="text-align:left; padding:8px 12px; font-family: var(--font-display); font-size:12px; color: var(--text3)">Vendor</th>
+        <th style="text-align:right; padding:8px 12px; font-family: var(--font-display); font-size:12px; color: var(--text3)">Rev. WMS</th>
+        <th style="text-align:right; padding:8px 12px; font-family: var(--font-display); font-size:12px; color: var(--text3)">Clientes</th>
+        <th style="text-align:right; padding:8px 12px; font-family: var(--font-display); font-size:12px; color: var(--text3)">YoY</th>
+        <th style="text-align:right; padding:8px 12px; font-family: var(--font-display); font-size:12px; color: var(--text3)">Market Share</th>
+        <th style="text-align:left; padding:8px 12px; font-family: var(--font-display); font-size:12px; color: var(--text3)">Categoría</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${sorted.map(v => `<tr style="border-bottom: 1px solid var(--border)">
+        <td style="padding:8px 12px; font-family: var(--font-display); font-weight: 600; color: ${v.accent}">${v.name}</td>
+        <td style="padding:8px 12px; text-align:right; font-family: var(--font-mono); color: var(--text2)">$${v.revenue_wms_usd_m}M</td>
+        <td style="padding:8px 12px; text-align:right; font-family: var(--font-mono); color: var(--text2)">${v.customers.toLocaleString()}</td>
+        <td style="padding:8px 12px; text-align:right; font-family: var(--font-mono); color: ${v.growth_pct > 20 ? 'var(--accent)' : v.growth_pct > 10 ? 'var(--accent4)' : 'var(--text2)'}">+${v.growth_pct}%</td>
+        <td style="padding:8px 12px; text-align:right; font-family: var(--font-mono); color: var(--text2)">${v.market_share_pct}%</td>
+        <td style="padding:8px 12px;"><span class="tag">${v.category}</span></td>
+      </tr>`).join('')}
+    </tbody>
+  </table>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// MODAL DETALLE
+// ═══════════════════════════════════════════════
+function openVendorModal(id) {
+  const v = VENDORS.find(x => x.id === id);
+  if (!v) return;
+  const fullMods = v.modules.filter(m => m.value === 'full').map(m => m.module);
+  const partMods = v.modules.filter(m => m.value === 'partial').map(m => m.module);
+  const modName = id2 => {
+    for (const cat of MODULE_CATEGORIES) {
+      const m = cat.modules.find(m => m.id === id2);
+      if (m) return m.name;
+    }
+    return id2;
+  };
+
+  document.getElementById('modal-body').innerHTML = `
+    <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:1rem;">
+      <div class="vendor-logo" style="width:52px;height:52px;font-size:16px;--card-accent:${v.accent}">${v.logo}</div>
+      <div>
+        <h2>${v.name}</h2>
+        <div style="font-family: var(--font-mono); font-size:12px; color: var(--text3); margin-top:4px;">${v.category} · Fundado ${v.founded} · ${v.hq}</div>
+      </div>
+    </div>
+    <p style="color: var(--text2); font-size:14px; line-height:1.6;">${v.description}</p>
+
+    <div class="modal-section">
+      <h3>Métricas clave</h3>
+      <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:10px;">
+        <div class="stat-card"><div class="label">Revenue WMS</div><div class="value" style="font-size:20px; color:${v.accent}">$${v.revenue_wms_usd_m}M</div></div>
+        <div class="stat-card"><div class="label">Clientes</div><div class="value" style="font-size:20px; color:var(--accent2)">${v.customers.toLocaleString()}</div></div>
+        <div class="stat-card"><div class="label">Crecimiento</div><div class="value" style="font-size:20px; color:var(--accent4)">+${v.growth_pct}%</div></div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>Fortalezas</h3>
+      <div class="client-list">${v.strengths.map(s => `<span class="client-tag" style="background: rgba(79,255,176,0.07); border-color: rgba(79,255,176,0.15); color: var(--accent)">${s}</span>`).join('')}</div>
+    </div>
+
+    <div class="modal-section">
+      <h3>Clientes notables</h3>
+      <div class="client-list">${v.notable_clients.map(c => `<span class="client-tag">${c}</span>`).join('')}</div>
+    </div>
+
+    <div class="modal-section">
+      <h3>Presencia de países</h3>
+      <div class="country-presence-list">${v.countries.map(c => {
+        const cc = COUNTRIES.find(x => x.code === c);
+        return cc ? `<span class="country-tag">${cc.flag} ${cc.name}</span>` : `<span class="country-tag">${c}</span>`;
+      }).join('')}</div>
+    </div>
+
+    <div class="modal-section">
+      <h3>Módulos soportados (nativos)</h3>
+      <div class="module-pills">${fullMods.map(m => `<span class="module-pill full">${modName(m)}</span>`).join('')}</div>
+    </div>
+
+    ${partMods.length ? `<div class="modal-section">
+      <h3>Módulos parciales / add-on</h3>
+      <div class="module-pills">${partMods.map(m => `<span class="module-pill partial">${modName(m)}</span>`).join('')}</div>
+    </div>` : ''}
+
+    <div class="modal-section">
+      <h3>Fuentes de datos</h3>
+      <div style="display: flex; flex-direction:column; gap: 4px;">
+        ${v.sources.map(s => `<a href="${s.url}" target="_blank" style="font-family: var(--font-mono); font-size: 12px; color: var(--accent2); text-decoration: none;">↗ ${s.label}</a>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function switchSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`[data-section="${id}"]`)?.classList.add('active');
+  if (id === 'compare') renderComparePills();
+  if (id === 'presence') renderPresence();
+  if (id === 'volumes') renderVolumes();
+}
+
+document.querySelectorAll('.nav-tabs a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    switchSection(a.dataset.section);
+  });
+});
+
+// ═══════════════════════════════════════════════
+// JSON EXPORT / IMPORT
+// ═══════════════════════════════════════════════
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(VENDORS, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wms-vendors.json';
+  a.click();
+}
+
+function showJSON() {
+  document.getElementById('json-editor').value = JSON.stringify(VENDORS, null, 2);
+  document.getElementById('json-panel').classList.add('visible');
+}
+
+function hideJSON() {
+  document.getElementById('json-panel').classList.remove('visible');
+}
+
+function importJSON() {
+  try {
+    const data = JSON.parse(document.getElementById('json-editor').value);
+    if (!Array.isArray(data)) throw new Error('Debe ser un array');
+    // Convertir formato antiguo a nuevo si es necesario
+    data.forEach(vendor => {
+      if (vendor.modules && typeof vendor.modules === 'object' && !Array.isArray(vendor.modules)) {
+        vendor.modules = convertModulesToArray(vendor.modules);
+      }
+    });
+    VENDORS = data;
+    renderVendors();
+    hideJSON();
+    alert(`✓ ${data.length} vendors importados correctamente`);
+  } catch(e) {
+    alert('Error en el JSON: ' + e.message);
+  }
+}
+
+function copyJSON() {
+  navigator.clipboard.writeText(JSON.stringify(VENDORS, null, 2));
+  alert('JSON copiado al portapapeles');
+}
+
+function manualAddVendorPrompt() {
+  const vendorName = prompt('Nombre del vendor a agregar (ej: "Infor CloudSuite WMS"):');
+  if (!vendorName) return;
+  
+  const prompt_text = `Por favor, genera un JSON con los datos del vendor WMS "${vendorName}".
+
+Debe tener exactamente esta estructura:
+{
+  "id": "snake_case_id",
+  "name": "${vendorName}",
+  "category": "Tier 1 | Tier 2 | Cloud-native | Open Source",
+  "logo": "3 LETRAS",
+  "accent": "#hexcolor (ej: #4fffb0)",
+  "founded": 2000,
+  "hq": "Ciudad, País",
+  "revenue_wms_usd_m": 100,
+  "customers": 500,
+  "growth_pct": 10,
+  "market_share_pct": 2.0,
+  "description": "Descripciónes breve",
+  "strengths": ["fortaleza1", "fortaleza2"],
+  "notable_clients": ["cliente1", "cliente2"],
+  "countries": ["US", "GB", "DE"],
+  "modules": [
+    {"module": "receiving", "value": "full|partial|none"},
+    {"module": "putaway", "value": "full|partial|none"},
+    {"module": "pick_pack", "value": "full|partial|none"},
+    {"module": "shipping", "value": "full|partial|none"},
+    {"module": "labor_mgmt", "value": "full|partial|none"},
+    {"module": "slotting", "value": "full|partial|none"},
+    {"module": "yard_mgmt", "value": "full|partial|none"},
+    {"module": "billing_3pl", "value": "full|partial|none"},
+    {"module": "wave_planning", "value": "full|partial|none"},
+    {"module": "task_interleaving", "value": "full|partial|none"},
+    {"module": "rf_voice", "value": "full|partial|none"},
+    {"module": "robotics", "value": "full|partial|none"},
+    {"module": "returns", "value": "full|partial|none"},
+    {"module": "kitting", "value": "full|partial|none"},
+    {"module": "value_added", "value": "full|partial|none"},
+    {"module": "cross_docking", "value": "full|partial|none"},
+    {"module": "multi_site", "value": "full|partial|none"},
+    {"module": "blockchain", "value": "full|partial|none"},
+    {"module": "ai_forecasting", "value": "full|partial|none"},
+    {"module": "iot_sensors", "value": "full|partial|none"},
+    {"module": "edifact_edi", "value": "full|partial|none"},
+    {"module": "api_rest", "value": "full|partial|none"},
+    {"module": "erp_sap", "value": "full|partial|none"},
+    {"module": "erp_oracle", "value": "full|partial|none"},
+    {"module": "ecommerce_shopify", "value": "full|partial|none"},
+    {"module": "carrier_integration", "value": "full|partial|none"},
+    {"module": "wcs_automation", "value": "full|partial|none"},
+    {"module": "reporting_analytics", "value": "full|partial|none"},
+    {"module": "mobile_app", "value": "full|partial|none"},
+    {"module": "public_cloud", "value": "full|partial|none"},
+    {"module": "on_premise", "value": "full|partial|none"},
+    {"module": "multi_tenant", "value": "full|partial|none"}
+  ],
+  "sources": [{"label": "fuente", "url": "https://..."}]
+}
+
+Retorna SOLO el JSON, sin texto adicional.`;
+  
+  const output = document.getElementById('ai-output') || document.createElement('div');
+  output.id = 'ai-output';
+  output.classList.add('visible');
+  output.innerHTML = `<div style="padding: 1rem; background: var(--surface2); border-radius: var(--radius); white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: 13px; color: var(--text);">Copia este prompt y úsalo en Claude, ChatGPT o tu LLM favorito:\n\n${prompt_text}\n\nUna vez que obtengas el JSON, haz clic en el botón 📋 Importar JSON y pégalo.</div>`;
+  switchSection('update');
+  
+  // Copiar automáticamente al portapapeles
+  navigator.clipboard.writeText(prompt_text);
+  alert('✓ Prompt copiado al portapapeles. Pégalo en tu LLM favorito.');
+}
+
+function convertModulesToArray(modulesObj) {
+  // Convierte formato antiguo (objeto) al nuevo (array)
+  if (Array.isArray(modulesObj)) return modulesObj;
+  const modulesList = [];
+  for (const [moduleId, value] of Object.entries(modulesObj)) {
+    modulesList.push({ module: moduleId, value });
+  }
+  return modulesList;
+}
+
+function importFromJSONPrompt() {
+  const jsonInput = prompt('Pega el JSON del nuevo vendor (generado por el LLM):');
+  if (!jsonInput) return;
+  
+  try {
+    const vendorData = JSON.parse(jsonInput);
+    // Convertir formato antiguo a nuevo si es necesario
+    if (vendorData.modules && typeof vendorData.modules === 'object' && !Array.isArray(vendorData.modules)) {
+      vendorData.modules = convertModulesToArray(vendorData.modules);
+    }
+    const existing = VENDORS.findIndex(v => v.id === vendorData.id);
+    
+    if (existing >= 0) {
+      if (confirm(`El vendor "${vendorData.id}" ya existe. ¿Actualizarlo?`)) {
+        VENDORS[existing] = vendorData;
+        alert(`✓ "${vendorData.name}" fue actualizado.`);
+      }
+    } else {
+      VENDORS.push(vendorData);
+      alert(`✓ "${vendorData.name}" fue agregado correctamente.`);
+    }
+    
+    renderVendors();
+    const output = document.getElementById('ai-output');
+    if (output) output.innerHTML = `<span class="thinking" style="color: var(--accent);">✓ Vendor importado exitosamente</span>`;
+  } catch (e) {
+    alert('❌ Error al parsear el JSON: ' + e.message);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// AI INTEGRATION
+// ═══════════════════════════════════════════════
+
+// falvarez@wis-software.com
+//let API_KEY = ""
+
+function aiSearchPrompt() {
+  const name = prompt('Nombre del vendor a agregar (ej: "Infor CloudSuite WMS", "Softeon WMS"):');
+  if (name) aiSearch(`Busca información actualizada del vendor WMS "${name}" e incorporalo al dataset con todos los campos necesarios: categoría, revenue, clientes, países, módulos soportados, clientes notables y fuentes.`);
+}
+
+async function runAiQuery() {
+  const q = document.getElementById('ai-query').value;
+  if (!q) return;
+  await aiSearch(q);
+}
+
+async function aiSearch(query) {
+  const output = document.getElementById('ai-output');
+  output.classList.add('visible');
+  output.innerHTML = '<span class="thinking loading-pulse">✦ Procesando con Claude...</span>';
+  switchSection('update');
+
+  const systemPrompt = `Eres un analista experto en el mercado de Warehouse Management Systems (WMS). 
+Tienes acceso a datos actualizados sobre los principales vendors WMS.
+El dataset actual incluye estos vendors: ${VENDORS.map(v => v.name).join(', ')}.
+
+Cuando el usuario pida agregar un vendor, genera un objeto JSON con EXACTAMENTE esta estructura:
+{
+  "id": "snake_case_id",
+  "name": "Nombre",
+  "category": "Tier 1 | Tier 2 | Cloud-native | Open Source",
+  "logo": "3 LETRAS",
+  "accent": "#hexcolor",
+  "founded": 2000,
+  "hq": "Ciudad, País",
+  "revenue_wms_usd_m": 100,
+  "customers": 500,
+  "growth_pct": 10,
+  "market_share_pct": 2.0,
+  "description": "descripción",
+  "strengths": ["fortaleza"],
+  "notable_clients": ["cliente"],
+  "countries": ["US","GB"],
+  "modules": [
+    {"module": "receiving", "value": "full|partial|none"},
+    {"module": "putaway", "value": "full|partial|none"},
+    {"module": "pick_pack", "value": "full|partial|none"},
+    {"module": "shipping", "value": "full|partial|none"},
+    {"module": "labor_mgmt", "value": "full|partial|none"},
+    {"module": "slotting", "value": "full|partial|none"},
+    {"module": "yard_mgmt", "value": "full|partial|none"},
+    {"module": "billing_3pl", "value": "full|partial|none"},
+    {"module": "wave_planning", "value": "full|partial|none"},
+    {"module": "task_interleaving", "value": "full|partial|none"},
+    {"module": "rf_voice", "value": "full|partial|none"},
+    {"module": "robotics", "value": "full|partial|none"},
+    {"module": "returns", "value": "full|partial|none"},
+    {"module": "kitting", "value": "full|partial|none"},
+    {"module": "value_added", "value": "full|partial|none"},
+    {"module": "cross_docking", "value": "full|partial|none"},
+    {"module": "multi_site", "value": "full|partial|none"},
+    {"module": "blockchain", "value": "full|partial|none"},
+    {"module": "ai_forecasting", "value": "full|partial|none"},
+    {"module": "iot_sensors", "value": "full|partial|none"},
+    {"module": "edifact_edi", "value": "full|partial|none"},
+    {"module": "api_rest", "value": "full|partial|none"},
+    {"module": "erp_sap", "value": "full|partial|none"},
+    {"module": "erp_oracle", "value": "full|partial|none"},
+    {"module": "ecommerce_shopify", "value": "full|partial|none"},
+    {"module": "carrier_integration", "value": "full|partial|none"},
+    {"module": "wcs_automation", "value": "full|partial|none"},
+    {"module": "reporting_analytics", "value": "full|partial|none"},
+    {"module": "mobile_app", "value": "full|partial|none"},
+    {"module": "public_cloud", "value": "full|partial|none"},
+    {"module": "on_premise", "value": "full|partial|none"},
+    {"module": "multi_tenant", "value": "full|partial|none"}
+  ],
+  "sources": [{"label": "fuente", "url": "https://..."}]
+}
+
+Para análisis y consultas generales, responde en español con información precisa y actualizada. 
+Siempre incluye fuentes cuando menciones datos específicos.
+Si generates un JSON de vendor nuevo, incluye al final del texto: ACTION:ADD_VENDOR seguido del JSON en una línea.`;
+
+  try {
+    if (!API_KEY) API_KEY = prompt('Ingresa tu clave API de Anthropic (puedes encontrarla en https://console.anthropic.com/):');
+    const res = await fetch("http://localhost:3000/api/claude", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${API_KEY}` },
+      body: JSON.stringify({
+        model: "claude-3-5-sonnet-20241022",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: "user", content: query }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) {
+      output.textContent = 'Error: ' + data.error.message;
+      return;
+    }
+    const text = data.content
+      .filter(b => b.type === 'text')
+      .map(b => b.text)
+      .join('\n');
+
+    if (text.includes('ACTION:ADD_VENDOR')) {
+      const parts = text.split('ACTION:ADD_VENDOR');
+      const prose = parts[0].trim();
+      output.textContent = prose;
+      try {
+        const jsonStr = parts[1].trim();
+        const newVendor = JSON.parse(jsonStr);
+        // Convertir formato antiguo a nuevo si es necesario
+        if (newVendor.modules && typeof newVendor.modules === 'object' && !Array.isArray(newVendor.modules)) {
+          newVendor.modules = convertModulesToArray(newVendor.modules);
+        }
+        const existing = VENDORS.findIndex(v => v.id === newVendor.id);
+        if (existing >= 0) {
+          VENDORS[existing] = newVendor;
+          output.textContent += '\n\n✓ Vendor actualizado en el dataset.';
+        } else {
+          VENDORS.push(newVendor);
+          output.textContent += `\n\n✓ "${newVendor.name}" agregado al dataset. Podés verlo en el Landscape.`;
+        }
+        renderVendors();
+      } catch(e) {
+        output.textContent += '\n\n⚠ No se pudo parsear el JSON del vendor.';
+      }
+    } else {
+      output.textContent = text || 'Sin respuesta.';
+    }
+  } catch(e) {
+    output.textContent = '⚠ Error conectando con Claude API: ' + e.message;
+  }
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+initData();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</body>
+</html>
